@@ -71,39 +71,39 @@ VMware 3.2 (and possibly other versions) seem to have problems with the Syllable
 ### Why won't Syllable boot in VMware? The boot disk does.
 VMware assumes that its Guest OSs do not use memory beyond a certain address (0xf7ffffff). Ordinarily, Syllable does use this region, which causes it to not boot in VMware. There is a kernel parameter (which the boot disks already have) work-around for this. The parameter is "uspace_end=0xf7ffffff", which needs to be on the end of the kernel line in "/afs/boot/grub/menu.lst".
 
-Alternatively, you might need to disable DMA. To do this, at the GRUB prompt, hit E, then move down to the line that starts:
+Alternatively, you might need to disable DMA. To do this, at the GRUB prompt, hit **E**, then move down to the line that starts:
 
-kernel=
-Hit E again to edit that line and add:
+    kernel=
+Hit **E** again to edit that line and add:
 
-enable_ata_dma=false
-Press Enter, then B to boot with the modified configuration.
+    enable_ata_dma=false
+Press **Enter**, then **B** to boot with the modified configuration.
 
-Why is everything so slow?
+### Why is everything so slow?
 Recent versions of Syllable have a real ATA driver for hard drives. This driver does not work well with VMware, and runs extremely slowly. The solution is to use the BIOS driver, rather than the ATA driver. Change your GRUB boot menu to something like this (changing partition information to match your install):
 
-kernel /atheos/sys/kernel.so root=/dev/disk/bios/hda/0 hda=bios ata0=disable ata1=nodma uspace_end=0xf7ffffff
-module=/atheos/sys/drivers/fs/afs
-module=/atheos/sys/drivers/dev/disk/bios
+    kernel /atheos/sys/kernel.so root=/dev/disk/bios/hda/0 hda=bios ata0=disable ata1=nodma uspace_end=0xf7ffffff
+    module=/atheos/sys/drivers/fs/afs
+    module=/atheos/sys/drivers/dev/disk/bios
 Note that this will still allow the CD to work, as long as it's a secondary master (which is the default for VMware). The kernel line should be one line.
 
 Another approach (tested under VMWare 4.5.2 and Syllable 0.5.4) is to use the ATA driver with this kernel line:
 
-<filename>kernel /atheos/sys/kernel.so root=/dev/disk/ata/hda/0 uspace_end=0xf7ffffff enable_ata_dma=false</filename>
-Does Syllable support the AMD PCNET network card in VMware?
+    <filename>kernel /atheos/sys/kernel.so root=/dev/disk/ata/hda/0 uspace_end=0xf7ffffff enable_ata_dma=false</filename>
+
+### Does Syllable support the AMD PCNET network card in VMware?
 Theoretically, yes. There is a driver for this card included with Syllable. There are reports that it does not work with VMware 3.2 for Linux. There are reports that it does work on VMware 3.x for Windows. YMMV.
 
-What about NAT?
+### What about NAT?
 There are reports that Syllable 0.5.1 that has an Ethernet connection using NAT works in VMware.
 
-The install hangs because of DMA
+### The install hangs because of DMA
 Try adding \"enable_ata_dma=false\" at the end of the kernel line in Grub (use the \'e\'dit option). Worked for me, VMWare 4.5.0, Syllable 0.5.4. -jd
 
-The install hangs booting GRUB
+### The install hangs booting GRUB
 When you set up the partition, start at sector 63. GRUB eeds some space after byte 512. It's best to start the first partition somewhere later, though it should not be more than 1 megabyte. When the CHS setting of the harddisk is x/255/63, cylinder 1 starts at 8 MB, which is a good choice.
 
-[Edit]
-Installing in Virtual PC
+## Installing in Virtual PC
 
 Q: Does Syllable work in Connectix Virtual PC (version 3, 4, or 5)?
 Short answer: Not yet. The install freezes.
@@ -118,18 +118,22 @@ http://agentm.perlmonk.org/projects/SyllableVPC/SyllableBootDiskettes.sit.hqx
 
 Here are some quick instructions to get to the point of failure yourself:
 
-Set up the disks. Make a new "Syllable" configuration and create a new hard drive image for it using the Disk Assistance ("Windows, Linux, Other, etc." – the drive type is irrelevant since it will be overwritten anyway). At least 500 MB is recommended for a developer's installation. VPC comes minimally with DOS (or once long ago, Linux), so you can download the base-syllable...tar.gz file onto the FAT partition you normally use or you'll have to make one of those, too. Syllable will be able to access the FAT partition later. In the Settings, set Drive 1 to the new and empty Syllable disk and Drive 2 to the FAT drive.
-Boot into the Syllable installation shell – just like the generic install. You'll need, of course, the disk images that I mention above. You will not need nor use a real disk drive. You can drag the boot diskette images onto the disk icon in the toolbar to "insert" it. You pretty much just drag on diskette 1, restart the virtual machine, drag on diskette 2 when prompted, dragon on diskette 3 when prompted, then click OK. The shell will fire up in a matter of seconds.
-See shells. If you've followed the instructions, /dev/disk/bios/hda/0 is the empty Syllable hard drive and /dev/disk/bios/hdb/0 is the hard drive with the FAT partition.
+1. Set up the disks. Make a new "Syllable" configuration and create a new hard drive image for it using the Disk Assistance ("Windows, Linux, Other, etc." – the drive type is irrelevant since it will be overwritten anyway). At least 500 MB is recommended for a developer's installation. VPC comes minimally with DOS (or once long ago, Linux), so you can download the base-syllable...tar.gz file onto the FAT partition you normally use or you'll have to make one of those, too. Syllable will be able to access the FAT partition later. In the Settings, set Drive 1 to the new and empty Syllable disk and Drive 2 to the FAT drive.
+
+2. Boot into the Syllable installation shell – just like the generic install. You'll need, of course, the disk images that I mention above. You will not need nor use a real disk drive. You can drag the boot diskette images onto the disk icon in the toolbar to "insert" it. You pretty much just drag on diskette 1, restart the virtual machine, drag on diskette 2 when prompted, dragon on diskette 3 when prompted, then click **OK**. The shell will fire up in a matter of seconds.
+
+3. See shells. If you've followed the instructions, `/dev/disk/bios/hda/0` is the empty Syllable hard drive and `/dev/disk/bios/hdb/0` is the hard drive with the FAT partition.
+
 Now,
 
-$ format /dev/disk/bios/hda/0 afs Syllable
-$ mkdir dos
-$ mkdir afs
-$ mount /dev/disk/bios/hda/0 afs
-$ mount /dev/disk/bios/hdb/0 dos
-$ cd /afs
-$ tar -zvxpf /dos/base-syllable...tar.gz (use the Tab key for auto-completion)
+    $ format /dev/disk/bios/hda/0 afs Syllable
+    $ mkdir dos
+    $ mkdir afs
+    $ mount /dev/disk/bios/hda/0 afs
+    $ mount /dev/disk/bios/hdb/0 dos
+    $ cd /afs
+    $ tar -zvxpf /dos/base-syllable...tar.gz (use the Tab key for auto-completion)
+
 Now here's the trouble! No matter which version of VPC you'll use, kernel options you'll try, or memory adjustments you'll make, the tar write will block on 6 MB of hard drive writes (according to VPC 5's stats). The untar'ing just blocks forever on syllable/Documentation/gui/classos_1_1NodeMonitor-members.html (let agentm@cmu.edu know if this is not the case for you). The system does not freeze. You can resize the shell window, move the mouse, etc., yet nothing progresses beyond this. Obviously, this has something to do with a limitation in the BIOS hard drive access.
 
 Send mail to the syllable-developer mailing list if you can get beyond this. Currently, AgentM's efforts involve stripping down the base-syllable...tar.gz for essential components to get beyond the evil NodeMonitor documentation.
