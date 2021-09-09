@@ -63,7 +63,7 @@ You should see something like this:
 Syllable (as of 0.6.0) runs in VMware 3.2 and 4.0 for Linux, and VMware 3.0 for Windows. It also runs on Vmware Player for linux and windows. This makes it more likely that it also runs in 3.2 and 4.0 for Windows and 3.0 for Linux. AtheOS (which Syllable is based on) runs in VMware 2.x, so it is likely Syllable also runs in VMware 2.x. If you have information about Sylable running or not running in specific VMware versions, please mail Daniel
 
 ### Where can I get a VMware image with Syllable already installed?
-There is a base install Syllable image pre-installed in a Vmware Player image available at [fprintf.net](http://fprintf.net). In addition, there is a Syllable image with developer tools in VMware 4 at syllable.halebob.org. Another place for recent VMware images is www.cilinder.be/syllable.
+There is a base install Syllable image pre-installed in a Vmware Player image available at [fprintf.net](http://fprintf.net). In addition, there is a Syllable image with developer tools in VMware 4 at [syllable.halebob.org](http://web.archive.org/web/20060110043550/http://syllable.halebob.org/). Another place for recent VMware images is www.cilinder.be/syllable.
 
 ### Why is my screen messed up in Syllable?
 VMware 3.2 (and possibly other versions) seem to have problems with the Syllable VESA driver. The only resolution known to work in all situations is 1024x768 with 32 bits per pixel. Some other resolutions are reported to work with some video card/driver combinations of the host OS.
