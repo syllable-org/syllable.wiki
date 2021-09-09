@@ -13,10 +13,12 @@ What you need to do is pass the exact path to your boot CD-ROM to the Syllable k
 
 1) If you don't mind doing this every time you wish to boot from CD, you can simply change the arguments at boot time. Boot from the CD and when the Grub boot-menu is displayed, press E to enter the Grub editor. Move down to the second line which begins
 
-    kernel=
+    `kernel=`
+
 Press **E** again to edit this line. Scroll back along the line until you come to the argument
 
     root=@boot
+
 Delete the "@boot" part of the argument, and instead enter the device path for your CD-ROM drive (See below for information on how to work out what your CD-ROM drive is called)
 
 Once you have entered the correct path to your CD-ROM drive, press **B** to boot with your edited configuration file. Syllable should now boot and correctly find your boot CD, and continue to boot into the Syllable installation script.
@@ -24,18 +26,23 @@ Once you have entered the correct path to your CD-ROM drive, press **B** to boot
 2) If you think you'll need to boot from the CD several times, or you do not want to edit the parameters from within Grub, you can create a boot floppy and edit the Grub boot menu with any text editor. On the CD the boot disk image can be found at
 
     /boot/boot.img
+
 You can write this to a 1.44MB floppy disk with either "dd" under *nix, Syllable or BeOS or with rawwrite under Windows. With "dd" you would write the disk with E.g.
 
     dd if=/mnt/cdrom/boot/boot.img of=/dev/fd0 bs=512
+
 Once dd has finished, mount the floppy disk as a FAT32 disk. On the disk you can find the Grub boot menu configuration file at
 
     /boot/grub/menu.lst
+
 Open this file in your preferred editor and Move down to the second line which begins
 
     kernel=
+
 Edit this line and find the argument
 
     root=@boot
+
 Delete the "@boot" part of the argument, and instead enter the device path for your CD-ROM drive (See below for information on how to work out what your CD-ROM drive is called)
 
 Once you have entered the correct path to your CD-ROM drive, save your edited configuration file. You can now boot from the boot floppy disk (With the boot CD in the correct drive) and Syllable should boot and correctly find your boot CD, and continue to boot into the Syllable installation script. Ensure that you have correctly set your BIOS to boot from the floppy disk first, and not from the CD-ROM!
@@ -46,9 +53,11 @@ Syllable names the drives as follows:
 * cdb - CD or DVD on the Primary Slave
 * cdc - CD or DVD on the Secondary Master
 * cdd - CD or DVD on the Secondary Slave
+
 Most PCs have the CD-ROM drive on the Secondary Master, which would make the full device path
 
     /dev/disk/ata/cdc/raw
+
 which would make the root= argument
 
     root=/dev/disk/ata/cdc/raw
