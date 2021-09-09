@@ -153,22 +153,23 @@ Installing in [qemu](http://fabrice.bellard.free.fr/qemu/) is exactly as install
 
 ## Installing on VIA Eden Thin Client
 
-Henrik Isaksson installed Syllable on a "thin client" equipped with a VIA Eden ESP running at 300 MHz and a 64 MB Compact Flash card as a hard drive. Here's how he did it:
+Henrik Isaksson installed Syllable on a "thin client" equipped with a VIA [Eden ESP](http://www.via.com.tw/en/products/processors/eden-esp/) running at 300 MHz and a 64 MB Compact Flash card as a hard drive. Here's how he did it:
 
-Borrow a Flash card to USB adapter, copied all necessary system files to the Flash card from a working Syllable installation.
-Put the Flash card in the thin client.
-Boot GRUB from an USB memory stick.
-Install GRUB on the Flash card:
-root (hd1,0)
-setup (hd1)
-Remove the USB stick.
-Reboot and change the boot device in BIOS to the Flash card.
-Reboot. Screen says GRUB GRUB GRUB GRUB GRUB GRUB GRUB GRUB GRUB GRUB GRUB... and so on.
-Reboot. Change boot device to USB. Reinsert USB memory.
-Reboot. GRUB loads.
-Edit GRUB menu to boot from the Flash card. Press B for Boot.
-Syllable boots from the Flash card!!!! :o)
+1. Borrow a Flash card to USB adapter, copied all necessary system files to the Flash card from a working Syllable installation.
+2. Put the Flash card in the thin client.
+3. Boot GRUB from an USB memory stick.
+4. Install GRUB on the Flash card:
+    root (hd1,0)
+    setup (hd1)
+5. Remove the USB stick.
+6. Reboot and change the boot device in BIOS to the Flash card.
+7. Reboot. Screen says GRUB GRUB GRUB GRUB GRUB GRUB GRUB GRUB GRUB GRUB GRUB... and so on.
+8. Reboot. Change boot device to USB. Reinsert USB memory.
+9. Reboot. GRUB loads.
+10. Edit GRUB menu to boot from the Flash card. Press B for Boot.
+11. Syllable boots from the Flash card!!!! :o)
+
 It seems GRUB doesn't like the Flash card.
 
-Comments:
-Are you sure you reserved enough room at the beginning of the partition for GRUB to fit? When I've seen that GRUB GRUB GRUB problem that was usually the culprit.
+#### Comments:
+> Are you sure you reserved enough room at the beginning of the partition for GRUB to fit? When I've seen that GRUB GRUB GRUB problem that was usually the culprit.
