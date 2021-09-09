@@ -13,45 +13,45 @@ What you need to do is pass the exact path to your boot CD-ROM to the Syllable k
 
 1) If you don't mind doing this every time you wish to boot from CD, you can simply change the arguments at boot time. Boot from the CD and when the Grub boot-menu is displayed, press E to enter the Grub editor. Move down to the second line which begins
 
-kernel=
-Press E again to edit this line. Scroll back along the line until you come to the argument
+    kernel=
+Press **E** again to edit this line. Scroll back along the line until you come to the argument
 
-root=@boot
+    root=@boot
 Delete the "@boot" part of the argument, and instead enter the device path for your CD-ROM drive (See below for information on how to work out what your CD-ROM drive is called)
 
-Once you have entered the correct path to your CD-ROM drive, press B to boot with your edited configuration file. Syllable should now boot and correctly find your boot CD, and continue to boot into the Syllable installation script.
+Once you have entered the correct path to your CD-ROM drive, press **B** to boot with your edited configuration file. Syllable should now boot and correctly find your boot CD, and continue to boot into the Syllable installation script.
 
 2) If you think you'll need to boot from the CD several times, or you do not want to edit the parameters from within Grub, you can create a boot floppy and edit the Grub boot menu with any text editor. On the CD the boot disk image can be found at
 
-/boot/boot.img
+    /boot/boot.img
 You can write this to a 1.44MB floppy disk with either "dd" under *nix, Syllable or BeOS or with rawwrite under Windows. With "dd" you would write the disk with E.g.
 
-dd if=/mnt/cdrom/boot/boot.img of=/dev/fd0 bs=512
+    dd if=/mnt/cdrom/boot/boot.img of=/dev/fd0 bs=512
 Once dd has finished, mount the floppy disk as a FAT32 disk. On the disk you can find the Grub boot menu configuration file at
 
-/boot/grub/menu.lst
-Open this file in your prefered editor and Move down to the second line which begins
+    /boot/grub/menu.lst
+Open this file in your preferred editor and Move down to the second line which begins
 
-kernel=
+    kernel=
 Edit this line and find the argument
 
-root=@boot
+    root=@boot
 Delete the "@boot" part of the argument, and instead enter the device path for your CD-ROM drive (See below for information on how to work out what your CD-ROM drive is called)
 
 Once you have entered the correct path to your CD-ROM drive, save your edited configuration file. You can now boot from the boot floppy disk (With the boot CD in the correct drive) and Syllable should boot and correctly find your boot CD, and continue to boot into the Syllable installation script. Ensure that you have correctly set your BIOS to boot from the floppy disk first, and not from the CD-ROM!
 
 Syllable names the drives as follows:
 
-cda - CD or DVD on the Primary Master
-cdb - CD or DVD on the Primary Slave
-cdc - CD or DVD on the Secondary Master
-cdd - CD or DVD on the Secondary Slave
+* cda - CD or DVD on the Primary Master
+* cdb - CD or DVD on the Primary Slave
+* cdc - CD or DVD on the Secondary Master
+* cdd - CD or DVD on the Secondary Slave
 Most PCs have the CD-ROM drive on the Secondary Master, which would make the full device path
 
-/dev/disk/ata/cdc/raw
+    /dev/disk/ata/cdc/raw
 which would make the root= argument
 
-root=/dev/disk/ata/cdc/raw
+    root=/dev/disk/ata/cdc/raw
 
 ### Syllable has detected my network card, but it doesn't work.
 First of all, ensure that your network settings are correct. Run the command ifconfig in an ATerm, which will show you your current network configuration. Also check the kernel log in /var/log/kernel for errors.
@@ -66,10 +66,10 @@ Syllable is undergoing rapid development, which means that sometimes things don'
 ### Adding the kernel parameters
 First you will need to enable the debugging output on your Syllable machine. Add the following to the kernel parameters:
 
-debug_enable debug_port=1 debug_baudrate=19200 debug_plaintext=true
+    debug_enable debug_port=1 debug_baudrate=19200 debug_plaintext=true
 You can do this by editing menu.lst (/boot/boot/grub/menu.lst). The kernel line should now look something like this:
 
-kernel /atheos/sys/kernel.so root=/dev/disk/ide/hda/0 debug_enable debug_port=1 debug_baudrate=19200 debug_plaintext=true
+    kernel /atheos/sys/kernel.so root=/dev/disk/ide/hda/0 debug_enable debug_port=1 debug_baudrate=19200 debug_plaintext=true
 
 ### Setting up the serial terminal
 Now you've setup your Syllable machine to output the debugging information, you will need to set up the other machine. You will need a serial terminal program. You can use the following programs:
@@ -79,7 +79,7 @@ Now you've setup your Syllable machine to output the debugging information, you 
 You will need to setup your terminal to receive at 19200bps (8N1). More details for each terminal program are below.
 
 ### Linux - Minicom
-Depending on your distribution the key combination to configure Minicom will vary. Once the program is running in the bottom left-hand corner it will say "[key / key combination] Z for help". This special key or key combination will be called the command key during this tutorial.
+Depending on your distribution the key combination to configure Minicom will vary. Once the program is running in the bottom left-hand corner it will say "[key / key combination] Z for help". This special key or key combination will be called the **command key** during this tutorial.
 
 Press the command key followed by O to bring up the configuration menu. Select "Serial port setup". Press A to set the serial port, normally you should set this to "/dev/ttyS0". Now press E to select the baud rate and protocol. Set the Speed to "19200", then press Q to set the protocol.
 
@@ -100,16 +100,16 @@ Option 1 is quicker, easier, and foolproof.
 
 If something goes wrong with your installation and you need to modify the files on your Syllable installation, from the CD but exit the installation script. Now mount your Syllable partition from the Terminal, like so:
 
-$ mkdir /syllable
-$ mount /dev/disk/ata/hda/0 /syllable
+    $ mkdir /syllable
+    $ mount /dev/disk/ata/hda/0 /syllable
 Now cd to the directory that needs to be modified. For example, if one of your network drivers is corrupted, type:
 
-$ cd /syllable/atheos/sys/drivers/net/eth/
-$ rm <driver>
+    $ cd /syllable/atheos/sys/drivers/net/eth/
+    $ rm <driver>
 Now reboot and remove the CD from the drive.
 
 ## Disabling extra CPUs
 
 If you're having trouble booting Syllable on a multiple CPU system, edit the Grub boot menu and add the following to the Syllable kernel line:
 
-disable_smp=true
+    disable_smp=true
