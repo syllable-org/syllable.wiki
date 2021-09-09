@@ -138,21 +138,20 @@ Now here's the trouble! No matter which version of VPC you'll use, kernel option
 
 Send mail to the syllable-developer mailing list if you can get beyond this. Currently, AgentM's efforts involve stripping down the base-syllable...tar.gz for essential components to get beyond the evil NodeMonitor documentation.
 
-Installing in QEMU
+## Installing in QEMU
 
-Installing in qemu is exactly as installing from a basic or premium cd, with one exception: you MUST turn off ata dma. To do that:
+Installing in [qemu](http://fabrice.bellard.free.fr/qemu/) is exactly as installing from a basic or premium cd, with one exception: you MUST turn off ata dma. To do that:
 
-At the grub menu, press the E key.
-Press the down arrow once until the kernel=... line is highlighted.
-Press the E key again.
-Type: enable_ata_dma=false
-Press the Enter key.
-Press the Esc key.
-Press the B key to start the boot process.
-When the installer asks if you want to view, edit, or install the menu.lst, edit it and disable DMA.
+1. At the grub menu, press the **E** key.
+2. Press the down arrow once until the kernel=... line is highlighted.
+3. Press the **E** key again.
+4. Type: enable_ata_dma=false
+5. Press the **Enter** key.
+6. Press the **Esc** key.
+7. Press the **B** key to start the boot process.
+8. When the installer asks if you want to view, edit, or install the menu.lst, edit it and disable DMA.
 
-[Edit]
-Installing on VIA Eden Thin Client
+## Installing on VIA Eden Thin Client
 
 Henrik Isaksson installed Syllable on a "thin client" equipped with a VIA Eden ESP running at 300 MHz and a 64 MB Compact Flash card as a hard drive. Here's how he did it:
 
