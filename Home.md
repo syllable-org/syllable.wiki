@@ -3,15 +3,15 @@
 ## Welcome
 Welcome to the Syllable User Bible, the primary source for Syllable documentation.
 
-### Introduction
+### [[Introduction]]
 An Introduction to Syllable
 
 Cool Features
 
-### How It Works
+### [[How It Works]]
 Files – An explanation of the Syllable file system
 
-### Installing Syllable
+### [[Installing Syllable]]
 Installing From the Basic CD – How to install Syllable using the Basic or Premium CDs.
 
 Installing in VMware – How to (try to) get Syllable working with VMware.
@@ -22,7 +22,7 @@ Installing in QEMU
 
 Installing on VIA Eden Thin Client
 
-### If Installation Goes Wrong
+### [[If Installation Goes Wrong]]
 Troubleshooting – In case installation doesn't quite go as expected.
 
 Capturing Debugging Output – A very useful thing to do.
@@ -33,12 +33,12 @@ Booting from the Install CD – So you can edit or remove corrupted files.
 
 Disabling extra CPUs – Because Syllable occasionally has problems on multiple-CPU systems.
 
-### Applications
+### [[Applications]]
 Installing Applications – How to install GUI and command-line applications.
 
 Installing Non-Native Apps – It can be done.
 
-### Preferences and Customization
+### [[Preferences and Customization]]
 Appearance Preferences
 
 Font Preferences
@@ -59,14 +59,14 @@ Turning on Numlock – If you should happen to be annoyed by that sort of thing.
 
 Creating a Decorator – If you want to get creative.
 
-### Networking
+### [[Networking]]
 Connecting to a Network
 
 Enabling the telnet server – So you can log in to your Syllable machine remotely.
 
 Troubleshooting – If the network just won't work
 
-### Using Syllable
+### [[Using Syllable]]
 Using Syllable – An overview.
 
 The Desktop
@@ -83,7 +83,7 @@ User Accounts – An overview of managing user accounts in Syllable.
 
 Protecting Yourself – Useful tips.
 
-### Application Programming
+### [[Application Programming]]
 Introduction – Welcome to Syllable programming.
 
 Syllable API Intro – An introduction to the Syllable C++ API.
@@ -118,7 +118,7 @@ Creating a Dock Plugin
 
 Using Alpha transparency – Using alpha transparency to create images with transparent areas.
 
-### System Programming
+### [[System Programming]]
 Coding Style Guide – Guidelines for formatting and writing code intended for the Syllable core.
 
 Checking out from CVS – How to checkout any portion of the Syllable source tree from within Syllable.
