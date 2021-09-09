@@ -159,14 +159,17 @@ Henrik Isaksson installed Syllable on a "thin client" equipped with a VIA [Eden 
 2. Put the Flash card in the thin client.
 3. Boot GRUB from an USB memory stick.
 4. Install GRUB on the Flash card:
+
     root (hd1,0)
+
     setup (hd1)
+
 5. Remove the USB stick.
 6. Reboot and change the boot device in BIOS to the Flash card.
 7. Reboot. Screen says GRUB GRUB GRUB GRUB GRUB GRUB GRUB GRUB GRUB GRUB GRUB... and so on.
 8. Reboot. Change boot device to USB. Reinsert USB memory.
 9. Reboot. GRUB loads.
-10. Edit GRUB menu to boot from the Flash card. Press B for Boot.
+10. Edit GRUB menu to boot from the Flash card. Press **B** for Boot.
 11. Syllable boots from the Flash card!!!! :o)
 
 It seems GRUB doesn't like the Flash card.
