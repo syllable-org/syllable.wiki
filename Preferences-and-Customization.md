@@ -1,6 +1,7 @@
 ## Appearance Preferences
 
-[IMAGE]
+[[/images/prefs/appearance_prefs.png|Appearance Preferences Window]]
+
 This preferences window lets you change the decor of Syllable to suit your own tastes. There are seven decors available:
 
 Beish
@@ -33,7 +34,8 @@ To delete a theme, select it in the Theme drop-down list and click the Delete Th
 
 ## Font Preferences
 
-[IMAGE]
+[[/images/prefs/font_prefs.png|Font Preferences Window]]
+
 The Font Preferences window lets you choose the fonts used throughout Syllable. Syllable uses fonts in five different ways:
 
 Normal – The default font
@@ -52,7 +54,8 @@ what monitors does anti-aliasing look odd on and why?
 
 ## Keyboard Preferences
 
-[IMAGE]
+[[/images/prefs/keyboard_prefs.png|Keyboard Preferences Window]]
+
 The keyboard preferences window lets you change the keyboard layout and certain keyboard options.
 
 The Initial Delay is the amount of time that Syllable will wait after a key is first pressed to begin repeating the key. If this is set to a long period of time, Syllable will wait a long time before repeating the key.
@@ -85,7 +88,8 @@ To test your new keyboard preferences, click the Apply button and type in the Te
 
 ## Media Preferences
 
-[IMAGE]
+[[/images/prefs/media_prefs.png|Media Preferences Window]]
+
 The Media Preferences window lets you change your preferences for a wide variety of media that is available in Syllable.
 
 First, select the media that you want to affect in the list on the left-hand side of the window.
@@ -102,7 +106,8 @@ Clicking the Controls... button should display a window of general media control
 
 ## Screen Preferences
 
-[IMAGE]
+[[/images/prefs/screen_prefs.png|Screen Preferences Window]]
+
 The Screen Preferences window lets you control the resolution, colour depth, and refresh rate of this workspace or any workspace.
 
 (Syllable maintains twelve workspaces, which you can think of as different work areas. If you launch a window in one workspace, you can switch to another workspace and it will be clear of the window in the first workspace. Multiple workspaces let you organize windows into different areas. To switch to workspace 2, press Alt F2; to switch to workspace 3, press Alt F3, and so forth.)
