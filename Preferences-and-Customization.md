@@ -132,7 +132,7 @@ Comments:
 
 ## Changing the Background
 
-If you want to use your own image as your desktop background, copy the image to the Pictures folder in the Documents folder in your Home folder. Double-click the Preferences icon on the desktop, then double-click the Desktop icon in the Preferences window. Select the image you want to use as your background, and click the Apply button. The image you selected appears as the background image.
+If you want to use your own image as your desktop background, copy the image to the Pictures folder in the Documents folder in your Home folder. Double-click the **Preferences** icon on the desktop, then double-click the **Desktop** icon in the **Preferences** window. Select the image you want to use as your background, and click the **Apply** button. The image you selected appears as the background image.
 
 Images can be in JPEG, GIF, or PNG format.
 
@@ -145,33 +145,38 @@ A program can have up to two PNG icons associated with it, one 24x24 pixels in s
 
 To change a program's icon, you first need to know if there are icons already associated with it. Type the following in a terminal window:
 
-rescopy -l <application>
+    rescopy -l <application>
+
 A list of all resources associated with the file is displayed. If there are no entries for "icon24x24.png" or "icon48x48.png" in the listing, the program has no icons associated with it, so you'll need to add your icons.
 
 ### Adding an icon
 To add an icon to a program, name the icon "icon24x24.png" if it's a 24x24 pixel icon, or "icon48x48.png" if it's a 48x48 pixel icon. To add a 24x24 pixel icon, enter the following in the terminal:
 
-rescopy -a <application> icon24x24.png
+    rescopy -a <application> icon24x24.png
+
 For a 48x48 pixel icon, enter the following:
 
-rescopy -a <application> icon48x48.png
+    rescopy -a <application> icon48x48.png
+
 You're done!
 
 ### Replacing an icon
 If the program already has associated "icon24x24.png" or "icon48x48.png" resourcess, you'll need to replace them by typing the following in a terminal window (assuming a 24x24 pixel icon):
 
-rescopy -r <application> icon24x24.png icon24x24.png
+    rescopy -r <application> icon24x24.png icon24x24.png
+
 This instructs rescopy to replace the "icon24x24.png" resource with the "icon24x24.png" file you created. Replace "24x24" with "48x48" in the above example to replace the 48x48 pixel icon.
 
 That's it!
 
-More Information
-Syllable uses the Bluecurve icons for many of its icons. You can download the Bluecurve icons for free; anybody can use them in any application.
+### More Information
+Syllable uses the Bluecurve icons for many of its icons. You can [[download the Bluecurve icons for free|http://msa.section.me.uk/syllable/bluecurve-icons.tar.gz]]; anybody can use them in any application.
 
 For more information on rescopy, type the following in a terminal window:
 
-rescopy --help
-NOTE: If rescopy quits with the error 'sh: objectcopy not found', install the Developer's Delight package
+    rescopy --help
+
+NOTE: If rescopy quits with the error 'sh: objectcopy not found', install the [[Developer's Delight package|http://prdownloads.sourceforge.net/syllable/DevelopersDelight.bin.4.tgz?download]]
 
 Comments:
 > can u give an example of 24x24 pixel
