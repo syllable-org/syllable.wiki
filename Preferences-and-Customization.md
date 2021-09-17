@@ -64,27 +64,28 @@ The Repeat Delay is the amount of time that Syllable will wait to repeat a key o
 
 The following keyboard layouts are currently suppled with Syllable:
 
-American
-Belarusian
-Belgian
-British
-Danish
-Dvorak
-Faeroese
-French
-German
-Hungarian
-Italian
-Norwegian
-Polish
-Russian
-Spanish
-Swedish
-Turkish_F
-Turkish_Q
-Ukrainian
-To change the keyboard layout, select a new layout from the Keyboard Layout list, then click the Apply button.
-To test your new keyboard preferences, click the Apply button and type in the Test Area field. Some characters won't display in the Test Area field owing to whichever font it is using.
+* American
+* Belarusian
+* Belgian
+* British
+* Danish
+* Dvorak
+* Faeroese
+* French
+* German
+* Hungarian
+* Italian
+* Norwegian
+* Polish
+* Russian
+* Spanish
+* Swedish
+* Turkish_F
+* Turkish_Q
+* Ukrainian
+
+To change the keyboard layout, select a new layout from the **Keyboard Layout** list, then click the **Apply** button.
+To test your new keyboard preferences, click the **Apply** button and type in the **Test Area** field. Some characters won't display in the Test Area field owing to whichever font it is using.
 
 ## Media Preferences
 
@@ -94,15 +95,15 @@ The Media Preferences window lets you change your preferences for a wide variety
 
 First, select the media that you want to affect in the list on the left-hand side of the window.
 
-If the media has volume controls, you'll see two sliders for each control, as well as a Lock checkbox. If the Lock checkbox is checked, each slider will be set to whatever value the other slider is set to. If the Lock checkbox is unchecked, you can set each slider to different values.
+If the media has volume controls, you'll see two sliders for each control, as well as a **Lock** checkbox. If the **Lock** checkbox is checked, each slider will be set to whatever value the other slider is set to. If the **Lock** checkbox is unchecked, you can set each slider to different values.
 
 If a media is set as a default output (for audio or video), a green checkbox will be displayed next to that media in the list.
 
-To set a media as the default output for audio or video, select it in the list, then click the Default video output or Default audio output checkboxes.
+To set a media as the default output for audio or video, select it in the list, then click the **Default video output** or **Default audio output** checkboxes.
 
-The Video Overlay Output option won't work with some video cards, so select Video Bitmap Output if this is the case (Video Overlay Output will perform better, so use it when possible). Use Direct OSS if the Media Server option is is unreliable for you.
+The **Video Overlay Output** option won't work with some video cards, so select **Video Bitmap Output** if this is the case (Video Overlay Output will perform better, so use it when possible). Use **Direct OSS** if the **Media Server** option is is unreliable for you.
 
-Clicking the Controls... button should display a window of general media controls.
+Clicking the **Controls...** button should display a window of general media controls.
 
 ## Screen Preferences
 
