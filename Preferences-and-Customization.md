@@ -111,24 +111,24 @@ Clicking the **Controls...** button should display a window of general media con
 
 The Screen Preferences window lets you control the resolution, colour depth, and refresh rate of this workspace or any workspace.
 
-(Syllable maintains twelve workspaces, which you can think of as different work areas. If you launch a window in one workspace, you can switch to another workspace and it will be clear of the window in the first workspace. Multiple workspaces let you organize windows into different areas. To switch to workspace 2, press Alt F2; to switch to workspace 3, press Alt F3, and so forth.)
+(Syllable maintains twelve workspaces, which you can think of as different work areas. If you launch a window in one workspace, you can switch to another workspace and it will be clear of the window in the first workspace. Multiple workspaces let you organize windows into different areas. To switch to workspace 2, press **Alt F2**; to switch to workspace 3, press **Alt F3**, and so forth.)
 
 NOTE: You must be logged in as root to change screen preferences.
 
-The Resolution controls how many pixels Syllable will display on the screen. A higher resolution will fit more on the screen, but everything on the screen will be smaller. Also, some older video cards and monitors do not support higher resolutions. You can choose from the following resolutions: 640x480, 800x600, 1024x768, 1152x864, or 1280x1024.
+The **Resolution** controls how many pixels Syllable will display on the screen. A higher resolution will fit more on the screen, but everything on the screen will be smaller. Also, some older video cards and monitors do not support higher resolutions. You can choose from the following resolutions: 640x480, 800x600, 1024x768, 1152x864, or 1280x1024.
 
-The Colour Depth controls the number of colors Syllable will use for each pixel. A higher colour depth will give you richer colors, but might slow down your computer somewhat. You can choose from the following colour depths: 15 Bit, 16 Bit, or 32 Bit. 16 Bit is generally the best option.
+The **Colour Depth** controls the number of colors Syllable will use for each pixel. A higher colour depth will give you richer colors, but might slow down your computer somewhat. You can choose from the following colour depths: 15 Bit, 16 Bit, or 32 Bit. 16 Bit is generally the best option.
 
-The Refresh Rate controls how many times per second Syllable refreshes the display. A higher refresh rate is usually easier on the eyes, but some older video cards and monitors do not support higher refresh rates. A high refresh rate could permanently damage your video card! You can choose from the following refresh rates: 60 Hz, 75 Hz, or 100 Hz. Leave it on 60Hz if you've got an LCD.
+The **Refresh Rate** controls how many times per second Syllable refreshes the display. A higher refresh rate is usually easier on the eyes, but some older video cards and monitors do not support higher refresh rates. A high refresh rate could permanently damage your video card! You can choose from the following refresh rates: 60 Hz, 75 Hz, or 100 Hz. Leave it on 60Hz if you've got an LCD.
 
-You can use the Apply to drop-down menu to select whether to apply your changes to This workspace or All workspaces.
+You can use the **Apply to** drop-down menu to select whether to apply your changes to _This workspace_ or _All workspaces_.
 
-When trying a setting for the first time, go to a new workspace (press ALT F12 for example) and use the This workspace option. This way, if you choose a setting that corrupts the screen or locks the computer up, you can recover the system from it. Be careful of using 32 Bit colour depth with the Matrox driver at this time, as it may cause lock ups.
+When trying a setting for the first time, go to a new workspace (press **ALT F12** for example) and use the This workspace option. This way, if you choose a setting that corrupts the screen or locks the computer up, you can recover the system from it. Be careful of using 32 Bit colour depth with the Matrox driver at this time, as it may cause lock ups.
 
-To make changes, change any of the fields, then click the Apply button. To reset all fields to what they were when you first opened the Screen Preferences windnow, click the Undo button. To reset the fields to their default values of resolution 640x480, colour depth 15 Bit, and refresh rate 60 Hz, click the Default button.
+To make changes, change any of the fields, then click the **Apply** button. To reset all fields to what they were when you first opened the Screen Preferences windnow, click the **Undo** button. To reset the fields to their default values of resolution _640x480_, colour depth _15 Bit_, and refresh rate _60 Hz_, click the **Default** button.
 
 Comments:
-We should probably add a confirm-dialogue so Syllable switches back within 10 seconds (or something like that) if the change isn't confirmed. That would be immensely useful when you choose a refresh rate the monitor cannot handle. -dylansmrjones
+> We should probably add a confirm-dialogue so Syllable switches back within 10 seconds (or something like that) if the change isn't confirmed. That would be immensely useful when you choose a refresh rate the monitor cannot handle. -dylansmrjones
 
 ## Changing the Background
 
