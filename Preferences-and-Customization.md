@@ -187,11 +187,11 @@ Comments:
 
 Problem: In the settings dialog of the Screen I set the resolution to 1280x1024, and now there appears a dialog on my monitor that says the resolution is out of limit and I can do nothing after booting Syllable.
 
-Solution 1:
+### Solution 1:
 
-Press Alt F12. If the screen still doesn't display, go to Solution 2. If it does, open up the screen preferences, click Default, and change Apply To to All workspaces and click Apply.
+Press **Alt F12**. If the screen still doesn't display, go to **Solution 2**. If it does, open up the screen preferences, click **Default**, and change **Apply To** to _All workspaces_ and click **Apply**.
 
-Solution 2:
+### Solution 2:
 
 You'll need your Syllable installation CD to hand.
 
@@ -199,17 +199,21 @@ Boot from the CD and quit the installation script. This will leave you with a sh
 
 Mount your existing Syllable partition. I'll assume that your Syllable installation exists on /dev/disk/ata/hda/0, but you'll need to change this to suit your system. To mount your Syllable partition, type:
 
-mkdir /syllable
-mount /dev/disk/ata/hda/0 /syllable
+    mkdir /syllable
+    mount /dev/disk/ata/hda/0 /syllable
+
 You now need to edit a single configuration file to restore your display. The appserver configuration file can be found at:
 
-/syllable/atheos/sys/config/appserver
+    /syllable/atheos/sys/config/appserver
+
 Open it in AEdit and you'll see that the first line of the config file is something like:
 
-Desktop 00 = 1280 1024 80.00 50.00 70.00 80.00 60.00 RGB16 ""
+    Desktop 00 = 1280 1024 80.00 50.00 70.00 80.00 60.00 RGB16 ""
+
 Change that line to match the others, e.g.:
 
-Desktop 00 = 640 480 80.00 50.00 70.00 80.00 60.00 RGB16 ""
+    Desktop 00 = 640 480 80.00 50.00 70.00 80.00 60.00 RGB16 ""
+
 Save the file. Now reboot (remove the CD) and Syllable will reboot back into a 640x480 display, and you can try changing your display settings again.
 
 ### Note
@@ -223,18 +227,22 @@ At the moment, the only way to do it is to edit the keymap you are using. To do 
 
 I'll assume you're using the American keymap. Copy it someplace you can work on it, e.g.:
 
-cp /system/keymaps/American ~/
+    cp /system/keymaps/American ~/
+
 Now run keymapconv:
 
-cd ~
-keymapconv American American.txt
+    cd ~
+    keymapconv American American.txt
+
 Open American.txt in AEdit & change the line "IntialKeyCaps=" to "InitialKeyCaps=NumLock" Save the changes. Re-run keymapconv:
 
-rm American
-keymapconv American.txt American
+    rm American
+    keymapconv American.txt American
+
 Put the keymap back in /system/keymaps/
 
-mv American /system/keymaps/
+    mv American /system/keymaps/
+
 On your next reboot, the numlock won't be switched off by default.
 
 Comments:
@@ -244,10 +252,11 @@ Comments:
 
 To create a decorator:
 
-Get the appserver source
-Dive into system/sys/appserver/appserver/drivers/decorators
-Copy one of the dirs
-Hack away! :-)
+1. Get the appserver source
+2. Dive into system/sys/appserver/appserver/drivers/decorators
+3. Copy one of the dirs
+4. Hack away! :-)
+
 It's far easier to make a base a new decorator on existing code than to write from scratch. It's recommended that you try any decorator other than the Beish decorator, which is messy in places.
 
 The Win98 and Amiga decorators are fairly easy to play around with. All of the decorators are built with vanilla drawing functions in C++; there are no pixmaps involved.
