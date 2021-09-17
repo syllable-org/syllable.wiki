@@ -40,19 +40,17 @@ To delete a theme, select it in the **Theme** drop-down list and click the **Del
 
 The Font Preferences window lets you choose the fonts used throughout Syllable. Syllable uses fonts in five different ways:
 
-Normal – The default font
-Bold – A bold version of the normal font
-Fixed – Used when displaying code or other text that requires a fixed-width font
-Window – Used for window titles
-Tool Window
-To change a font, click the appropriate drop-down menu, then click the Apply button. To change a font's size, type the new font size in the font size field next to the appropriate font, then click the Apply button.
+* Normal – The default font
+* Bold – A bold version of the normal font
+* Fixed – Used when displaying code or other text that requires a fixed-width font
+* Window – Used for window titles
+* Tool Window
 
-By default, Syllable anti-aliases text, which smooths out the jagged edges of text. Anti-aliasing looks odd on some monitors.
+To change a font, click the appropriate drop-down menu, then click the **Apply** button. To change a font's size, type the new font size in the font size field next to the appropriate font, then click the **Apply** button.
 
-To change Syllable's anti-aliasing policy, click the Anti-Aliasing checkbox underneath the Tool Window field and click the Apply button.
+By default, Syllable _anti-aliases_ text, which smooths out the jagged edges of text. Anti-aliasing looks odd on some monitors.
 
-Comments:
-what monitors does anti-aliasing look odd on and why?
+To change Syllable's anti-aliasing policy, click the **Anti-Aliasing** checkbox underneath the Tool Window field and click the **Apply** button.
 
 ## Keyboard Preferences
 
